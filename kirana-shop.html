@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shri Ram General Store – Fresh & Trusted Since 1995</title>
+<meta name="description" content="Your neighbourhood kirana store in Jamner. Fresh groceries, daily essentials, home delivery available.">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Poppins:wght@300;400;500;600;700&family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --green:       #1a7a3c;
+  --green-light: #27ae60;
+  --green-pale:  #e8f5ed;
+  --orange:      #e67e22;
+  --orange-light:#f39c12;
+  --orange-pale: #fef3e2;
+  --saffron:     #ff6b00;
+  --white:       #ffffff;
+  --cream:       #fffdf8;
+  --text-dark:   #1a1a1a;
+  --text-mid:    #444444;
+  --text-light:  #777777;
+  --border:      #e0e0e0;
+  --shadow-sm:   0 2px 8px rgba(0,0,0,.08);
+  --shadow-md:   0 6px 24px rgba(0,0,0,.12);
+  --shadow-lg:   0 16px 48px rgba(0,0,0,.16);
+  --radius:      14px;
+  --radius-sm:   8px;
+  --transition:  .3s cubic-bezier(.4,0,.2,1);
+}
+
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Poppins',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#f1f1f1;}
+::-webkit-scrollbar-thumb{background:var(--green);border-radius:4px;}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  background:linear-gradient(90deg,var(--green) 0%,var(--green-light) 100%);
+  color:#fff;font-size:.78rem;padding:6px 0;
+  display:flex;align-items:center;justify-content:center;gap:24px;
+  letter-spacing:.02em;
+}
+.topbar i{margin-right:4px;color:var(--orange-light);}
+.topbar span{display:flex;align-items:center;}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  height:68px;
+  transition:var(--transition);
+}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--orange),var(--saffron));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;color:#fff;
+  box-shadow:0 4px 12px rgba(230,126,34,.4);
+}
+.logo-text{line-height:1.1;}
+.logo-text strong{font-family:'Baloo 2',cursive;font-size:1.15rem;font-weight:800;color:var(--green);}
+.logo-text small{font-size:.65rem;color:var(--text-light);letter-spacing:.06em;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{
+  font-size:.88rem;font-weight:500;color:var(--text-mid);
+  position:relative;padding:4px 0;
+  transition:color var(--transition);
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;
+  background:var(--orange);border-radius:2px;transition:width var(--transition);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--green);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.search-bar{
+  display:flex;align-items:center;
+  background:var(--green-pale);border-radius:30px;
+  padding:6px 14px;gap:8px;border:1.5px solid transparent;
+  transition:var(--transition);
+}
+.search-bar:focus-within{border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(26,122,60,.1);}
+.search-bar input{
+  border:none;background:transparent;outline:none;
+  font-size:.85rem;font-family:'Poppins',sans-serif;width:160px;
+  color:var(--text-dark);
+}
+.search-bar i{color:var(--green);font-size:.9rem;}
+.cart-btn{
+  position:relative;cursor:pointer;
+  background:var(--green);color:#fff;
+  border:none;border-radius:30px;
+  padding:8px 18px;font-size:.85rem;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+  transition:var(--transition);font-family:'Poppins',sans-serif;
+}
+.cart-btn:hover{background:var(--green-light);transform:translateY(-1px);box-shadow:0 4px 14px rgba(26,122,60,.35);}
+.cart-badge{
+  position:absolute;top:-7px;right:-7px;
+  background:var(--saffron);color:#fff;
+  border-radius:50%;width:20px;height:20px;
+  font-size:.65rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid #fff;
+}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--green);border-radius:2px;transition:var(--transition);}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.mobile-menu.open{opacity:1;pointer-events:all;}
+.mobile-menu-inner{
+  position:absolute;top:0;right:0;
+  width:280px;height:100%;background:#fff;
+  padding:80px 30px 30px;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;gap:8px;
+}
+.mobile-menu.open .mobile-menu-inner{transform:none;}
+.mobile-menu-inner a{
+  font-size:1.05rem;font-weight:500;padding:12px 0;
+  border-bottom:1px solid var(--border);color:var(--text-dark);
+  transition:color var(--transition);
+}
+.mobile-menu-inner a:hover{color:var(--green);}
+
+/* ===== PAGES ===== */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ===== HERO SECTION ===== */
+.hero{
+  min-height:88vh;
+  background:linear-gradient(135deg,#0d4a23 0%,#1a7a3c 40%,#27ae60 70%,#2ecc71 100%);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  padding:80px 5%;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M0 0h40v40H0zm40 40h40v40H40z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-blob{
+  position:absolute;right:-80px;top:50%;transform:translateY(-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-blob2{
+  position:absolute;left:-120px;bottom:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,107,0,.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:2;max-width:560px;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(8px);border-radius:30px;
+  padding:6px 16px;margin-bottom:24px;
+  font-size:.78rem;font-weight:600;color:#fff;letter-spacing:.06em;text-transform:uppercase;
+  animation:slideDown .6s ease both;
+}
+.hero-badge i{color:var(--orange-light);}
+.hero h1{
+  font-family:'Baloo 2',cursive;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;
+  color:#fff;line-height:1.1;margin-bottom:18px;
+  animation:slideUp .7s .1s ease both;
+}
+.hero h1 .highlight{
+  color:var(--orange-light);display:block;
+  text-shadow:0 0 40px rgba(243,156,18,.4);
+}
+.hero p{
+  color:rgba(255,255,255,.85);font-size:1rem;line-height:1.7;
+  margin-bottom:32px;animation:slideUp .7s .2s ease both;
+}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;animation:slideUp .7s .3s ease both;}
+.btn-primary{
+  background:linear-gradient(135deg,var(--orange),var(--saffron));
+  color:#fff;border:none;border-radius:30px;
+  padding:13px 28px;font-size:.95rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 6px 20px rgba(230,126,34,.45);
+  transition:var(--transition);font-family:'Poppins',sans-serif;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(230,126,34,.55);}
+.btn-outline{
+  background:transparent;color:#fff;
+  border:2px solid rgba(255,255,255,.6);border-radius:30px;
+  padding:11px 26px;font-size:.95rem;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;gap:8px;
+  transition:var(--transition);font-family:'Poppins',sans-serif;
+}
+.btn-outline:hover{background:rgba(255,255,255,.12);border-color:#fff;}
+.hero-stats{
+  display:flex;gap:32px;margin-top:40px;
+  animation:slideUp .7s .4s ease both;
+}
+.stat{color:#fff;}
+.stat strong{display:block;font-family:'Baloo 2',cursive;font-size:1.6rem;font-weight:800;color:var(--orange-light);}
+.stat span{font-size:.75rem;opacity:.8;text-transform:uppercase;letter-spacing:.05em;}
+
+.hero-visual{
+  position:absolute;right:5%;top:50%;transform:translateY(-50%);
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  animation:float 4s ease-in-out infinite;
+  z-index:2;
+}
+@keyframes float{0%,100%{transform:translateY(-50%) translateY(0);}50%{transform:translateY(-50%) translateY(-14px);}}
+.hero-card{
+  background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);
+  padding:16px;text-align:center;color:#fff;min-width:110px;
+}
+.hero-card:nth-child(even){margin-top:20px;}
+.hero-card .emoji{font-size:2rem;margin-bottom:6px;}
+.hero-card p{font-size:.75rem;font-weight:600;opacity:.9;}
+.hero-card .price{font-size:.7rem;color:var(--orange-light);font-weight:700;}
+
+/* ===== OFFERS TICKER ===== */
+.ticker{
+  background:linear-gradient(90deg,var(--orange),var(--saffron));
+  padding:10px 0;overflow:hidden;white-space:nowrap;
+}
+.ticker-inner{
+  display:inline-flex;gap:60px;
+  animation:scroll 22s linear infinite;
+}
+.ticker-item{
+  font-size:.82rem;font-weight:600;color:#fff;
+  display:flex;align-items:center;gap:10px;
+}
+.ticker-item i{color:rgba(255,255,255,.8);}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ===== SECTION WRAPPER ===== */
+.section{padding:72px 5%;}
+.section-alt{background:#fff;}
+.section-header{text-align:center;margin-bottom:48px;}
+.section-tag{
+  display:inline-block;font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.12em;
+  color:var(--orange);background:var(--orange-pale);
+  padding:4px 14px;border-radius:30px;margin-bottom:12px;
+}
+.section-header h2{
+  font-family:'Baloo 2',cursive;font-size:clamp(1.7rem,3vw,2.4rem);
+  font-weight:800;color:var(--text-dark);margin-bottom:10px;
+}
+.section-header p{color:var(--text-light);font-size:.95rem;max-width:500px;margin:0 auto;}
+.divider{
+  width:60px;height:4px;border-radius:2px;
+  background:linear-gradient(90deg,var(--green),var(--orange));
+  margin:14px auto 0;
+}
+
+/* ===== CATEGORIES ===== */
+.categories-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
+  gap:16px;
+}
+.category-card{
+  background:#fff;border-radius:var(--radius);
+  padding:22px 12px;text-align:center;
+  border:1.5px solid var(--border);cursor:pointer;
+  transition:var(--transition);
+  box-shadow:var(--shadow-sm);
+}
+.category-card:hover{
+  border-color:var(--green);transform:translateY(-4px);
+  box-shadow:0 8px 24px rgba(26,122,60,.14);
+}
+.category-card.active{border-color:var(--green);background:var(--green-pale);}
+.cat-emoji{font-size:2.2rem;margin-bottom:8px;}
+.cat-name{font-size:.8rem;font-weight:600;color:var(--text-mid);}
+.cat-count{font-size:.7rem;color:var(--text-light);margin-top:2px;}
+
+/* ===== PRODUCTS GRID ===== */
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:20px;
+}
+.product-card{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  border:1.5px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  transition:var(--transition);
+  position:relative;
+  display:flex;flex-direction:column;
+}
+.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--green-light);}
+.product-badge{
+  position:absolute;top:10px;left:10px;
+  background:var(--saffron);color:#fff;
+  font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:30px;
+  z-index:1;
+}
+.product-badge.new{background:var(--green);}
+.product-img{
+  height:160px;background:var(--green-pale);
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;
+  overflow:hidden;
+}
+.product-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.04) 100%);
+}
+.product-info{padding:14px;flex:1;display:flex;flex-direction:column;}
+.product-name{font-size:.9rem;font-weight:600;color:var(--text-dark);margin-bottom:4px;}
+.product-desc{font-size:.76rem;color:var(--text-light);margin-bottom:10px;flex:1;}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.product-price{display:flex;flex-direction:column;}
+.price-main{font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800;color:var(--green);}
+.price-old{font-size:.72rem;color:var(--text-light);text-decoration:line-through;}
+.add-btn{
+  background:var(--green);color:#fff;border:none;border-radius:30px;
+  padding:7px 14px;font-size:.78rem;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;gap:5px;white-space:nowrap;
+  transition:var(--transition);font-family:'Poppins',sans-serif;
+}
+.add-btn:hover{background:var(--green-light);transform:scale(1.05);}
+.add-btn.added{background:var(--orange);}
+
+/* ===== OFFERS SECTION ===== */
+.offers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.offer-card{
+  border-radius:var(--radius);padding:28px;position:relative;overflow:hidden;
+  color:#fff;cursor:pointer;transition:var(--transition);
+}
+.offer-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.offer-card.green{background:linear-gradient(135deg,var(--green),var(--green-light));}
+.offer-card.orange{background:linear-gradient(135deg,var(--orange),var(--saffron));}
+.offer-card.purple{background:linear-gradient(135deg,#6c3483,#9b59b6);}
+.offer-card .bg-circle{
+  position:absolute;right:-30px;top:-30px;
+  width:130px;height:130px;border-radius:50%;
+  background:rgba(255,255,255,.1);
+}
+.offer-card .bg-circle2{
+  position:absolute;right:20px;bottom:-40px;
+  width:90px;height:90px;border-radius:50%;
+  background:rgba(255,255,255,.07);
+}
+.offer-tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.85;margin-bottom:8px;}
+.offer-card h3{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;margin-bottom:6px;}
+.offer-card p{font-size:.83rem;opacity:.88;margin-bottom:16px;}
+.offer-code{
+  display:inline-block;background:rgba(255,255,255,.2);
+  border:1px dashed rgba(255,255,255,.5);
+  border-radius:6px;padding:4px 12px;font-size:.78rem;font-weight:700;
+  letter-spacing:.06em;
+}
+
+/* ===== WHY US ===== */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;}
+.why-card{
+  text-align:center;padding:30px 20px;
+  background:#fff;border-radius:var(--radius);
+  border:1.5px solid var(--border);
+  transition:var(--transition);
+}
+.why-card:hover{border-color:var(--green);box-shadow:var(--shadow-md);}
+.why-icon{
+  width:60px;height:60px;border-radius:50%;margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+}
+.why-icon.green{background:var(--green-pale);color:var(--green);}
+.why-icon.orange{background:var(--orange-pale);color:var(--orange);}
+.why-icon.blue{background:#e8f4fd;color:#2980b9;}
+.why-icon.purple{background:#f5eef8;color:#8e44ad;}
+.why-card h4{font-size:.9rem;font-weight:700;margin-bottom:6px;color:var(--text-dark);}
+.why-card p{font-size:.78rem;color:var(--text-light);line-height:1.6;}
+
+/* ===== ABOUT PAGE ===== */
+.about-hero{
+  background:linear-gradient(135deg,var(--green-pale),#fff);
+  padding:80px 5%;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.about-img-wrap{
+  aspect-ratio:1;background:linear-gradient(135deg,var(--green),var(--green-light));
+  border-radius:20px;display:flex;align-items:center;justify-content:center;
+  font-size:8rem;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+}
+.about-img-wrap::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='20' cy='20' r='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+.about-content h2{
+  font-family:'Baloo 2',cursive;font-size:clamp(1.6rem,3vw,2.3rem);
+  font-weight:800;color:var(--text-dark);margin-bottom:16px;
+}
+.about-content p{color:var(--text-mid);line-height:1.8;margin-bottom:14px;font-size:.95rem;}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;}
+.value-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--green-pale);border-radius:var(--radius-sm);padding:12px;
+}
+.value-item i{color:var(--green);font-size:1rem;}
+.value-item span{font-size:.83rem;font-weight:600;color:var(--text-dark);}
+.team-section{padding:60px 5%;background:#fff;}
+.timeline{max-width:700px;margin:0 auto;}
+.timeline-item{
+  display:flex;gap:24px;margin-bottom:32px;position:relative;
+}
+.timeline-item::before{
+  content:'';position:absolute;left:20px;top:48px;
+  width:2px;height:calc(100% + 16px);
+  background:linear-gradient(180deg,var(--green),transparent);
+}
+.timeline-item:last-child::before{display:none;}
+.t-dot{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--green),var(--green-light));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:.9rem;box-shadow:0 4px 12px rgba(26,122,60,.3);
+}
+.t-content{padding-top:6px;}
+.t-year{font-size:.72rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.06em;}
+.t-content h4{font-size:.95rem;font-weight:700;margin:4px 0;color:var(--text-dark);}
+.t-content p{font-size:.82rem;color:var(--text-light);line-height:1.6;}
+
+/* ===== CONTACT PAGE ===== */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  padding:60px 5%;max-width:1100px;margin:0 auto;
+}
+.contact-info{}
+.contact-info h2{
+  font-family:'Baloo 2',cursive;font-size:1.9rem;font-weight:800;
+  color:var(--text-dark);margin-bottom:10px;
+}
+.contact-info p{color:var(--text-light);font-size:.9rem;margin-bottom:28px;line-height:1.7;}
+.contact-item{
+  display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;
+}
+.c-icon{
+  width:44px;height:44px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.c-icon.green{background:var(--green-pale);color:var(--green);}
+.c-icon.orange{background:var(--orange-pale);color:var(--orange);}
+.c-icon.wa{background:#e8f8f1;color:#25D366;}
+.c-text strong{display:block;font-size:.85rem;font-weight:700;margin-bottom:3px;}
+.c-text span{font-size:.82rem;color:var(--text-light);}
+.whatsapp-big{
+  display:flex;align-items:center;gap:12px;
+  background:#25D366;color:#fff;border:none;border-radius:var(--radius);
+  padding:16px 24px;font-size:1rem;font-weight:700;cursor:pointer;
+  margin-top:24px;width:100%;justify-content:center;
+  transition:var(--transition);font-family:'Poppins',sans-serif;
+  box-shadow:0 6px 20px rgba(37,211,102,.35);
+}
+.whatsapp-big:hover{background:#128C7E;transform:translateY(-2px);}
+.contact-form{
+  background:#fff;border-radius:var(--radius);padding:36px;
+  box-shadow:var(--shadow-md);border:1.5px solid var(--border);
+}
+.contact-form h3{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;margin-bottom:24px;color:var(--text-dark);}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;font-size:.8rem;font-weight:600;margin-bottom:6px;color:var(--text-mid);}
+.form-group input,
+.form-group textarea,
+.form-group select{
+  width:100%;padding:11px 14px;border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);font-size:.88rem;font-family:'Poppins',sans-serif;
+  color:var(--text-dark);outline:none;background:#fafafa;
+  transition:var(--transition);
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(26,122,60,.08);}
+.form-group textarea{resize:vertical;min-height:100px;}
+.submit-btn{
+  width:100%;background:linear-gradient(135deg,var(--green),var(--green-light));
+  color:#fff;border:none;border-radius:var(--radius-sm);
+  padding:13px;font-size:.95rem;font-weight:700;cursor:pointer;
+  font-family:'Poppins',sans-serif;transition:var(--transition);
+}
+.submit-btn:hover{opacity:.9;transform:translateY(-1px);}
+.map-placeholder{
+  height:220px;background:var(--green-pale);border-radius:var(--radius);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;color:var(--green);border:2px dashed var(--green);
+  font-size:.9rem;font-weight:600;margin-top:24px;cursor:pointer;
+  text-align:center;padding:20px;
+}
+.map-placeholder i{font-size:2rem;}
+
+/* ===== CART SIDEBAR ===== */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);
+  z-index:2000;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-sidebar{
+  position:absolute;right:0;top:0;height:100%;width:380px;max-width:95vw;
+  background:#fff;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  box-shadow:-8px 0 32px rgba(0,0,0,.15);
+}
+.cart-overlay.open .cart-sidebar{transform:none;}
+.cart-header{
+  padding:20px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cart-header h3{font-family:'Baloo 2',cursive;font-size:1.3rem;font-weight:800;color:var(--text-dark);}
+.close-cart{
+  background:none;border:none;cursor:pointer;
+  font-size:1.2rem;color:var(--text-light);padding:4px;
+  transition:color var(--transition);
+}
+.close-cart:hover{color:var(--text-dark);}
+.cart-items{flex:1;overflow-y:auto;padding:16px 24px;}
+.cart-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;gap:14px;color:var(--text-light);
+}
+.cart-empty i{font-size:3rem;}
+.cart-empty p{font-size:.9rem;}
+.cart-item{
+  display:flex;gap:12px;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.cart-item-emoji{
+  width:48px;height:48px;background:var(--green-pale);border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;
+}
+.cart-item-info{flex:1;min-width:0;}
+.cart-item-name{font-size:.85rem;font-weight:600;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cart-item-price{font-size:.8rem;color:var(--green);font-weight:700;}
+.cart-item-controls{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.qty-btn{
+  width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border);
+  background:#fff;cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;color:var(--text-mid);
+  transition:var(--transition);
+}
+.qty-btn:hover{background:var(--green);color:#fff;border-color:var(--green);}
+.qty-val{font-size:.85rem;font-weight:700;min-width:20px;text-align:center;}
+.cart-footer{
+  padding:20px 24px;border-top:1px solid var(--border);
+  background:var(--cream);
+}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.cart-total span{font-size:.9rem;color:var(--text-light);}
+.cart-total strong{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;color:var(--green);}
+.wa-order-btn{
+  width:100%;background:#25D366;color:#fff;border:none;border-radius:var(--radius-sm);
+  padding:14px;font-size:.95rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Poppins',sans-serif;transition:var(--transition);
+  box-shadow:0 4px 14px rgba(37,211,102,.4);
+}
+.wa-order-btn:hover{background:#128C7E;}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--text-dark);color:rgba(255,255,255,.8);
+  padding:52px 5% 24px;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-brand{}
+.footer-brand .logo-text strong{color:#fff;}
+.footer-brand p{font-size:.82rem;line-height:1.8;margin:14px 0 18px;opacity:.7;}
+.social-links{display:flex;gap:10px;}
+.social-link{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;
+  transition:var(--transition);
+}
+.social-link:hover{background:var(--orange);color:#fff;}
+.footer-col h5{font-size:.85rem;font-weight:700;color:#fff;margin-bottom:16px;letter-spacing:.04em;}
+.footer-col a,.footer-col span{
+  display:block;font-size:.8rem;margin-bottom:10px;opacity:.7;
+  cursor:pointer;transition:opacity var(--transition);
+}
+.footer-col a:hover{opacity:1;color:var(--orange-light);}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);padding-top:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;
+}
+.footer-bottom p{font-size:.75rem;opacity:.5;}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--text-dark);color:#fff;
+  padding:10px 20px;border-radius:30px;font-size:.83rem;font-weight:600;
+  opacity:0;pointer-events:none;z-index:9999;
+  transition:all .3s;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast i{color:var(--green-light);margin-right:6px;}
+
+/* ===== WHATSAPP FAB ===== */
+.wa-fab{
+  position:fixed;bottom:24px;right:24px;z-index:1500;
+  width:56px;height:56px;border-radius:50%;
+  background:#25D366;color:#fff;border:none;cursor:pointer;
+  font-size:1.5rem;box-shadow:0 6px 20px rgba(37,211,102,.5);
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--transition);
+  animation:pulse 2.5s ease-in-out infinite;
+}
+.wa-fab:hover{transform:scale(1.1);box-shadow:0 10px 28px rgba(37,211,102,.55);}
+@keyframes pulse{0%,100%{box-shadow:0 6px 20px rgba(37,211,102,.5);}50%{box-shadow:0 6px 20px rgba(37,211,102,.5),0 0 0 12px rgba(37,211,102,.15);}}
+
+/* ===== PRODUCT PAGE SPECIFIC ===== */
+.products-page-layout{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:40px 5%;}
+.filter-sidebar{
+  background:#fff;border-radius:var(--radius);padding:22px;
+  border:1.5px solid var(--border);height:fit-content;
+  position:sticky;top:88px;
+}
+.filter-sidebar h4{font-size:.85rem;font-weight:700;margin-bottom:16px;color:var(--text-dark);}
+.filter-option{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 10px;border-radius:var(--radius-sm);cursor:pointer;
+  transition:var(--transition);margin-bottom:4px;
+}
+.filter-option:hover{background:var(--green-pale);}
+.filter-option.active{background:var(--green-pale);color:var(--green);}
+.filter-option span:first-child{font-size:.82rem;font-weight:500;}
+.filter-option .count{font-size:.72rem;background:var(--border);border-radius:30px;padding:1px 8px;color:var(--text-light);}
+.filter-option.active .count{background:var(--green);color:#fff;}
+.price-range{margin-top:18px;}
+.range-input{width:100%;margin-top:8px;accent-color:var(--green);}
+.products-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+.products-header h3{font-family:'Baloo 2',cursive;font-size:1.3rem;font-weight:800;color:var(--text-dark);}
+.sort-select{
+  padding:7px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-size:.8rem;font-family:'Poppins',sans-serif;outline:none;
+  color:var(--text-mid);background:#fff;cursor:pointer;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:slideUp .5s ease both;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero-visual{display:none;}
+  .about-hero{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .products-page-layout{grid-template-columns:1fr;}
+  .filter-sidebar{position:static;}
+}
+@media(max-width:640px){
+  .topbar{gap:14px;font-size:.72rem;flex-wrap:wrap;padding:8px 5%;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .search-bar{display:none;}
+  .hero{padding:60px 5%;}
+  .hero-stats{gap:20px;flex-wrap:wrap;}
+  .about-hero{padding:40px 5%;}
+  .footer-grid{grid-template-columns:1fr;}
+  .contact-grid{padding:40px 5%;}
+  .contact-form{padding:22px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span><i class="fas fa-truck"></i> Free Home Delivery Available</span>
+  <span><i class="fas fa-phone"></i> +91 98765 43210</span>
+  <span><i class="fas fa-clock"></i> Open: 7AM – 10PM</span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    <div class="logo-icon">🛒</div>
+    <div class="logo-text">
+      <strong>Shri Ram General Store</strong>
+      <small>Jamner, Maharashtra</small>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="#" class="active" onclick="showPage('home',this)">Home</a>
+    <a href="#" onclick="showPage('products',this)">Products</a>
+    <a href="#" onclick="showPage('about',this)">About Us</a>
+    <a href="#" onclick="showPage('contact',this)">Contact</a>
+  </div>
+
+  <div class="nav-right">
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search groceries…" oninput="filterProducts()">
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="fas fa-shopping-basket"></i>
+      Cart
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" onclick="closeMobileMenu(event)">
+  <div class="mobile-menu-inner">
+    <a href="#" onclick="showPage('home');closeMobileMenu()">🏠 Home</a>
+    <a href="#" onclick="showPage('products');closeMobileMenu()">🛒 Products</a>
+    <a href="#" onclick="showPage('about');closeMobileMenu()">ℹ️ About Us</a>
+    <a href="#" onclick="showPage('contact');closeMobileMenu()">📞 Contact</a>
+  </div>
+</div>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blob"></div>
+    <div class="hero-blob2"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-star"></i> Trusted Since 1995</div>
+      <h1>Your Neighbourhood<span class="highlight">Fresh Kirana Store</span></h1>
+      <p>Quality groceries, daily essentials & fresh produce — delivered to your doorstep. Shop from Jamner's most trusted general store.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="showPage('products')">
+          <i class="fas fa-shopping-bag"></i> Shop Now
+        </button>
+        <button class="btn-outline" onclick="orderOnWhatsApp()">
+          <i class="fab fa-whatsapp"></i> Order on WhatsApp
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>500+</strong><span>Products</span></div>
+        <div class="stat"><strong>2000+</strong><span>Happy Customers</span></div>
+        <div class="stat"><strong>30 Min</strong><span>Delivery</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card"><div class="emoji">🌾</div><p>Basmati Rice</p><div class="price">₹80/kg</div></div>
+      <div class="hero-card"><div class="emoji">🫒</div><p>Pure Oil</p><div class="price">₹140/L</div></div>
+      <div class="hero-card"><div class="emoji">🥛</div><p>Fresh Milk</p><div class="price">₹55/L</div></div>
+      <div class="hero-card"><div class="emoji">🌶️</div><p>Red Chilli</p><div class="price">₹60/250g</div></div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner" id="ticker">
+      <div class="ticker-item"><i class="fas fa-tag"></i> 10% OFF on all Pulses today!</div>
+      <div class="ticker-item"><i class="fas fa-truck"></i> Free Delivery on orders above ₹299</div>
+      <div class="ticker-item"><i class="fas fa-star"></i> Fresh Atta & Rice restocked daily</div>
+      <div class="ticker-item"><i class="fas fa-gift"></i> Buy 2 Get 1 Free on selected snacks</div>
+      <div class="ticker-item"><i class="fas fa-percent"></i> 5% cashback on WhatsApp orders</div>
+      <!-- duplicate for seamless loop -->
+      <div class="ticker-item"><i class="fas fa-tag"></i> 10% OFF on all Pulses today!</div>
+      <div class="ticker-item"><i class="fas fa-truck"></i> Free Delivery on orders above ₹299</div>
+      <div class="ticker-item"><i class="fas fa-star"></i> Fresh Atta & Rice restocked daily</div>
+      <div class="ticker-item"><i class="fas fa-gift"></i> Buy 2 Get 1 Free on selected snacks</div>
+      <div class="ticker-item"><i class="fas fa-percent"></i> 5% cashback on WhatsApp orders</div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-tag">Browse By Category</div>
+      <h2>What Are You Looking For?</h2>
+      <p>From daily essentials to special items — we have it all</p>
+      <div class="divider"></div>
+    </div>
+    <div class="categories-grid" id="homeCats"></div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section section-alt">
+    <div class="section-header">
+      <div class="section-tag">Best Sellers</div>
+      <h2>Fresh Picks of the Day</h2>
+      <p>Handpicked quality products at the best prices</p>
+      <div class="divider"></div>
+    </div>
+    <div class="products-grid" id="featuredProducts"></div>
+    <div style="text-align:center;margin-top:36px;">
+      <button class="btn-primary" onclick="showPage('products')" style="display:inline-flex;">
+        <i class="fas fa-store"></i> View All Products
+      </button>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-tag">Today's Deals</div>
+      <h2>Special Offers & Discounts</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card green">
+        <div class="bg-circle"></div><div class="bg-circle2"></div>
+        <div class="offer-tag">⚡ Flash Sale</div>
+        <h3>10% OFF<br>All Pulses & Dal</h3>
+        <p>Stock up on your protein essentials at unbeatable prices. Limited time offer!</p>
+        <span class="offer-code">Code: DAL10</span>
+      </div>
+      <div class="offer-card orange">
+        <div class="bg-circle"></div><div class="bg-circle2"></div>
+        <div class="offer-tag">🚚 Delivery Offer</div>
+        <h3>FREE Delivery<br>Orders ₹299+</h3>
+        <p>Order your monthly groceries and get them delivered right to your doorstep!</p>
+        <span class="offer-code">Auto Applied</span>
+      </div>
+      <div class="offer-card purple">
+        <div class="bg-circle"></div><div class="bg-circle2"></div>
+        <div class="offer-tag">🎁 Bundle Deal</div>
+        <h3>Buy 2 Get 1<br>On Snacks</h3>
+        <p>Mix and match from our snack collection. Great for family pack-time treats!</p>
+        <span class="offer-code">Code: SNACK3</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section section-alt">
+    <div class="section-header">
+      <div class="section-tag">Why Choose Us</div>
+      <h2>The Shri Ram Promise</h2>
+      <p>We've served Jamner families for over 28 years — here's why they keep coming back</p>
+      <div class="divider"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon green"><i class="fas fa-leaf"></i></div>
+        <h4>Fresh & Quality</h4>
+        <p>Every product is hand-checked for freshness. We stock only the best quality brands.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon orange"><i class="fas fa-truck"></i></div>
+        <h4>Fast Home Delivery</h4>
+        <p>Get your groceries delivered within 30–45 minutes anywhere in Jamner.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon blue"><i class="fas fa-rupee-sign"></i></div>
+        <h4>Best Prices</h4>
+        <p>We offer competitive prices and regular discounts to help you save more.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon purple"><i class="fab fa-whatsapp"></i></div>
+        <h4>Easy WhatsApp Order</h4>
+        <p>Just send us a message on WhatsApp and we'll handle the rest. Simple & fast!</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /home -->
+
+<!-- ==================== PRODUCTS PAGE ==================== -->
+<div id="products" class="page">
+  <div style="background:linear-gradient(135deg,var(--green-pale),#fff);padding:40px 5% 24px;">
+    <div class="section-tag">Our Store</div>
+    <h2 style="font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;margin:8px 0 6px;">All Products</h2>
+    <p style="color:var(--text-light);font-size:.9rem;">Fresh daily essentials and more — all in one place</p>
+  </div>
+
+  <div class="products-page-layout">
+    <!-- FILTER SIDEBAR -->
+    <div class="filter-sidebar">
+      <h4><i class="fas fa-filter" style="color:var(--green);margin-right:6px;"></i>Filter by Category</h4>
+      <div id="filterOptions"></div>
+      <div class="price-range" style="border-top:1px solid var(--border);padding-top:16px;margin-top:8px;">
+        <h4>Max Price (₹)</h4>
+        <p id="rangeVal" style="font-size:.8rem;color:var(--green);font-weight:700;margin:6px 0;">₹500</p>
+        <input type="range" min="10" max="500" value="500" class="range-input" id="priceRange" oninput="filterProducts()">
+      </div>
+    </div>
+
+    <!-- PRODUCTS AREA -->
+    <div>
+      <div class="products-header">
+        <h3 id="productCount">Showing all products</h3>
+        <select class="sort-select" onchange="filterProducts()" id="sortSelect">
+          <option value="default">Sort: Default</option>
+          <option value="priceLow">Price: Low to High</option>
+          <option value="priceHigh">Price: High to Low</option>
+          <option value="name">Name: A–Z</option>
+        </select>
+      </div>
+      <div class="products-grid" id="allProducts"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ABOUT PAGE ==================== -->
+<div id="about" class="page">
+  <div class="about-hero">
+    <div class="about-img-wrap">🏪</div>
+    <div class="about-content">
+      <div class="section-tag">Our Story</div>
+      <h2>Serving Jamner Families Since 1995</h2>
+      <p>Shri Ram General Store started as a small corner shop in Jamner, Maharashtra, with a simple mission — to provide fresh, quality groceries to our neighbours at honest prices.</p>
+      <p>Over 28 years, we have grown from a tiny kirana to Jamner's most trusted neighbourhood store, serving thousands of families with love and dedication. We believe in the old-school values of trust, quality, and personal service.</p>
+      <p>Every product on our shelves is carefully selected. We work directly with local suppliers and established brands to ensure you get the freshest groceries every single day.</p>
+      <div class="about-values">
+        <div class="value-item"><i class="fas fa-check-circle"></i><span>Quality First</span></div>
+        <div class="value-item"><i class="fas fa-heart"></i><span>Customer Care</span></div>
+        <div class="value-item"><i class="fas fa-handshake"></i><span>Honest Pricing</span></div>
+        <div class="value-item"><i class="fas fa-leaf"></i><span>Fresh Products</span></div>
+        <div class="value-item"><i class="fas fa-truck"></i><span>Fast Delivery</span></div>
+        <div class="value-item"><i class="fas fa-shield-alt"></i><span>Trusted Store</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <div class="section-header">
+      <div class="section-tag">Our Journey</div>
+      <h2>28 Years of Serving with Love</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="t-dot"><i class="fas fa-store"></i></div>
+        <div class="t-content">
+          <div class="t-year">1995 — Founded</div>
+          <h4>The Beginning</h4>
+          <p>Shri Ramesh ji opened a small 10×10 ft kirana shop in the heart of Jamner with ₹20,000 and a dream to serve his community.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"><i class="fas fa-expand"></i></div>
+        <div class="t-content">
+          <div class="t-year">2005 — Expansion</div>
+          <h4>Growing Bigger</h4>
+          <p>Moved to a larger 300 sq ft store, added refrigeration units and expanded product range to 200+ items.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"><i class="fas fa-motorcycle"></i></div>
+        <div class="t-content">
+          <div class="t-year">2018 — Home Delivery</div>
+          <h4>Doorstep Service</h4>
+          <p>Started home delivery service in Jamner. Within a year, we were delivering 50+ orders daily.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"><i class="fab fa-whatsapp"></i></div>
+        <div class="t-content">
+          <div class="t-year">2022 — WhatsApp Ordering</div>
+          <h4>Digital Step</h4>
+          <p>Launched WhatsApp-based ordering system so customers can shop anytime from anywhere in Jamner.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="t-dot"><i class="fas fa-globe"></i></div>
+        <div class="t-content">
+          <div class="t-year">2024 — Online Presence</div>
+          <h4>Now Online!</h4>
+          <p>Launched our website to serve customers better and bring Jamner's freshest kirana to your screen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div id="contact" class="page">
+  <div style="background:linear-gradient(135deg,var(--green-pale),#fff);padding:40px 5% 24px;">
+    <div class="section-tag">Get In Touch</div>
+    <h2 style="font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;margin:8px 0 6px;">Contact Us</h2>
+    <p style="color:var(--text-light);font-size:.9rem;">We'd love to hear from you — call, WhatsApp, or visit us!</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>Let's Talk!</h2>
+      <p>Whether you have a question about products, delivery, or bulk orders — we're always happy to help. Reach out to us through any of the channels below.</p>
+
+      <div class="contact-item">
+        <div class="c-icon green"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="c-text">
+          <strong>Our Location</strong>
+          <span>Main Bazaar Road, Near Ganesh Mandir,<br>Jamner, Maharashtra – 424206</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon orange"><i class="fas fa-phone"></i></div>
+        <div class="c-text">
+          <strong>Phone Number</strong>
+          <span>+91 98765 43210</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon wa"><i class="fab fa-whatsapp"></i></div>
+        <div class="c-text">
+          <strong>WhatsApp</strong>
+          <span>+91 98765 43210 — Quick replies!</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon green"><i class="fas fa-clock"></i></div>
+        <div class="c-text">
+          <strong>Store Hours</strong>
+          <span>Mon – Sun: 7:00 AM to 10:00 PM<br>Public Holidays: 8:00 AM to 9:00 PM</span>
+        </div>
+      </div>
+
+      <button class="whatsapp-big" onclick="orderOnWhatsApp()">
+        <i class="fab fa-whatsapp" style="font-size:1.3rem;"></i>
+        Chat on WhatsApp Now
+      </button>
+
+      <div class="map-placeholder" onclick="openMaps()">
+        <i class="fas fa-map-marked-alt"></i>
+        <strong>View on Google Maps</strong>
+        <span style="font-size:.75rem;color:var(--text-light);">Main Bazaar Road, Jamner, Maharashtra</span>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send Us a Message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Ramesh Kumar" id="fname">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX" id="fphone">
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="fsubject">
+          <option value="">Select a topic…</option>
+          <option>Product Enquiry</option>
+          <option>Delivery Issue</option>
+          <option>Bulk Order</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="fmessage" placeholder="Write your message here…"></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitForm()">
+        <i class="fas fa-paper-plane"></i> Send Message
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CART SIDEBAR ==================== -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartOnOverlay(event)">
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <h3>🛒 My Cart</h3>
+      <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-basket"></i>
+        <p>Your cart is empty</p>
+        <button class="btn-primary" onclick="showPage('products');toggleCart()">Start Shopping</button>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total Amount</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button class="wa-order-btn" onclick="orderOnWhatsApp()">
+        <i class="fab fa-whatsapp" style="font-size:1.1rem;"></i>
+        Order via WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- WHATSAPP FAB -->
+<button class="wa-fab" onclick="orderOnWhatsApp()" title="Order on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</button>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">🛒</div>
+        <div class="logo-text">
+          <strong>Shri Ram General Store</strong>
+          <small style="color:rgba(255,255,255,.4);">Jamner, Maharashtra</small>
+        </div>
+      </div>
+      <p>Your trusted neighbourhood kirana store since 1995. We bring freshness and quality to every Jamner home.</p>
+      <div class="social-links">
+        <a class="social-link" href="#"><i class="fab fa-whatsapp"></i></a>
+        <a class="social-link" href="#"><i class="fab fa-facebook-f"></i></a>
+        <a class="social-link" href="#"><i class="fab fa-instagram"></i></a>
+        <a class="social-link" href="#"><i class="fas fa-phone"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('products')">Products</a>
+      <a onclick="showPage('about')">About Us</a>
+      <a onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Categories</h5>
+      <a onclick="showPage('products')">Atta & Rice</a>
+      <a onclick="showPage('products')">Oil & Ghee</a>
+      <a onclick="showPage('products')">Snacks</a>
+      <a onclick="showPage('products')">Beverages</a>
+      <a onclick="showPage('products')">Dairy</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <span><i class="fas fa-phone" style="color:var(--orange-light);margin-right:6px;"></i>+91 98765 43210</span>
+      <span><i class="fab fa-whatsapp" style="color:#25D366;margin-right:6px;"></i>WhatsApp Order</span>
+      <span><i class="fas fa-map-marker-alt" style="color:var(--orange-light);margin-right:6px;"></i>Jamner, Maharashtra</span>
+      <span><i class="fas fa-clock" style="color:var(--orange-light);margin-right:6px;"></i>7AM – 10PM Daily</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Shri Ram General Store, Jamner. All rights reserved.</p>
+    <p>Made with ❤️ for Jamner</p>
+  </div>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+/* ===== PRODUCT DATA ===== */
+const products = [
+  { id:1,  name:"Aashirvaad Atta",         category:"Atta & Flour",  price:275, oldPrice:299, emoji:"🌾", desc:"5kg whole wheat atta, stone ground",    badge:"offer",   featured:true  },
+  { id:2,  name:"Basmati Rice (Extra Long)",category:"Rice & Pulses", price:180, oldPrice:220, emoji:"🍚", desc:"2kg premium aged basmati rice",         badge:"offer",   featured:true  },
+  { id:3,  name:"Tata Refined Oil",         category:"Oil & Ghee",   price:185, oldPrice:200, emoji:"🫒", desc:"2L refined sunflower oil",              badge:"",        featured:true  },
+  { id:4,  name:"Amul Butter",              category:"Dairy",         price:56,  oldPrice:60,  emoji:"🧈", desc:"100g salted butter, fresh stock",       badge:"new",     featured:true  },
+  { id:5,  name:"Haldiram's Bhujia",        category:"Snacks",        price:40,  oldPrice:45,  emoji:"🥜", desc:"200g crispy bhujia, classic flavour",   badge:"offer",   featured:true  },
+  { id:6,  name:"Tata Tea Premium",         category:"Beverages",     price:135, oldPrice:150, emoji:"🍵", desc:"500g rich Assam tea blend",             badge:"",        featured:false },
+  { id:7,  name:"Amul Milk (Full Cream)",   category:"Dairy",         price:32,  oldPrice:35,  emoji:"🥛", desc:"500ml full cream pasteurised milk",     badge:"",        featured:true  },
+  { id:8,  name:"Chana Dal",                category:"Rice & Pulses", price:95,  oldPrice:110, emoji:"🫘", desc:"1kg split yellow chickpeas, fresh",     badge:"offer",   featured:false },
+  { id:9,  name:"Colgate Toothpaste",       category:"Personal Care", price:89,  oldPrice:99,  emoji:"🪥", desc:"200g strong teeth & gums protection",  badge:"",        featured:false },
+  { id:10, name:"Fortune Mustard Oil",      category:"Oil & Ghee",   price:175, oldPrice:190, emoji:"🛢️", desc:"1L kachi ghani pure mustard oil",       badge:"",        featured:false },
+  { id:11, name:"Parle-G Biscuits",         category:"Snacks",        price:10,  oldPrice:10,  emoji:"🍪", desc:"100g classic glucose biscuits",         badge:"new",     featured:true  },
+  { id:12, name:"Maggi Noodles",            category:"Snacks",        price:75,  oldPrice:80,  emoji:"🍜", desc:"Pack of 12 masala noodles",             badge:"offer",   featured:false },
+  { id:13, name:"Turmeric Powder",          category:"Masalas",       price:55,  oldPrice:65,  emoji:"🌿", desc:"200g pure haldi, vibrant colour",       badge:"",        featured:false },
+  { id:14, name:"Dettol Soap",              category:"Personal Care", price:48,  oldPrice:55,  emoji:"🧼", desc:"75g original antibacterial soap",       badge:"",        featured:false },
+  { id:15, name:"Coca-Cola 2L",             category:"Beverages",     price:95,  oldPrice:110, emoji:"🥤", desc:"2L chilled cola, family pack",          badge:"offer",   featured:false },
+];
+
+const categories = [
+  { name:"All",          emoji:"🛒", count: products.length },
+  { name:"Atta & Flour", emoji:"🌾", count: products.filter(p=>p.category==="Atta & Flour").length },
+  { name:"Rice & Pulses",emoji:"🍚", count: products.filter(p=>p.category==="Rice & Pulses").length },
+  { name:"Oil & Ghee",   emoji:"🫒", count: products.filter(p=>p.category==="Oil & Ghee").length },
+  { name:"Dairy",        emoji:"🥛", count: products.filter(p=>p.category==="Dairy").length },
+  { name:"Snacks",       emoji:"🍿", count: products.filter(p=>p.category==="Snacks").length },
+  { name:"Beverages",    emoji:"☕", count: products.filter(p=>p.category==="Beverages").length },
+  { name:"Masalas",      emoji:"🌶️", count: products.filter(p=>p.category==="Masalas").length },
+  { name:"Personal Care",emoji:"🧴", count: products.filter(p=>p.category==="Personal Care").length },
+];
+
+let cart = {};
+let activeCategory = "All";
+
+/* ===== RENDER CATEGORIES (Home) ===== */
+function renderHomeCats() {
+  const el = document.getElementById('homeCats');
+  el.innerHTML = categories.map(c => `
+    <div class="category-card" onclick="goToCategory('${c.name}')">
+      <div class="cat-emoji">${c.emoji}</div>
+      <div class="cat-name">${c.name}</div>
+      <div class="cat-count">${c.count} items</div>
+    </div>
+  `).join('');
+}
+
+function goToCategory(cat) {
+  activeCategory = cat;
+  showPage('products');
+  renderFilterOptions();
+  filterProducts();
+}
+
+/* ===== RENDER FEATURED PRODUCTS (Home) ===== */
+function renderFeatured() {
+  const el = document.getElementById('featuredProducts');
+  el.innerHTML = products.filter(p => p.featured).map(p => productCard(p)).join('');
+}
+
+/* ===== RENDER ALL PRODUCTS (Products Page) ===== */
+function renderAllProducts(list) {
+  const el = document.getElementById('allProducts');
+  if (!list.length) {
+    el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-light);">
+      <i class="fas fa-search" style="font-size:2.5rem;margin-bottom:12px;display:block;"></i>
+      <p>No products found. Try a different search or category.</p>
+    </div>`;
+    return;
+  }
+  el.innerHTML = list.map(p => productCard(p)).join('');
+}
+
+function productCard(p) {
+  const inCart = cart[p.id] ? cart[p.id].qty : 0;
+  const badgeHtml = p.badge ? `<div class="product-badge ${p.badge==='new'?'new':''}">${p.badge==='offer'?'🏷️ OFFER':'✨ NEW'}</div>` : '';
+  const discount = p.oldPrice > p.price ? Math.round((1 - p.price/p.oldPrice)*100) : 0;
+  return `
+    <div class="product-card fade-in" id="pcard-${p.id}">
+      ${badgeHtml}
+      <div class="product-img">${p.emoji}${discount ? `<div style="position:absolute;top:10px;right:10px;background:var(--saffron);color:#fff;font-size:.65rem;font-weight:700;padding:3px 8px;border-radius:30px;z-index:2;">${discount}% OFF</div>` : ''}</div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-bottom">
+          <div class="product-price">
+            <div class="price-main">₹${p.price}</div>
+            ${p.oldPrice > p.price ? `<div class="price-old">₹${p.oldPrice}</div>` : ''}
+          </div>
+          <button class="add-btn ${inCart?'added':''}" onclick="addToCart(${p.id})" id="abtn-${p.id}">
+            <i class="fas fa-${inCart?'check':'plus'}"></i> ${inCart?'Added':'Add'}
+          </button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ===== RENDER FILTER OPTIONS ===== */
+function renderFilterOptions() {
+  const el = document.getElementById('filterOptions');
+  el.innerHTML = categories.map(c => `
+    <div class="filter-option ${activeCategory===c.name?'active':''}" onclick="setCat('${c.name}')">
+      <span>${c.emoji} ${c.name}</span>
+      <span class="count">${c.count}</span>
+    </div>
+  `).join('');
+}
+
+function setCat(cat) {
+  activeCategory = cat;
+  renderFilterOptions();
+  filterProducts();
+}
+
+/* ===== FILTER & SORT ===== */
+function filterProducts() {
+  const query   = (document.getElementById('searchInput')?.value || '').toLowerCase();
+  const maxPrice= parseInt(document.getElementById('priceRange')?.value || 500);
+  const sort    = document.getElementById('sortSelect')?.value || 'default';
+  document.getElementById('rangeVal').textContent = `₹${maxPrice}`;
+
+  let list = products.filter(p => {
+    const matchCat   = activeCategory === 'All' || p.category === activeCategory;
+    const matchQuery = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+    const matchPrice = p.price <= maxPrice;
+    return matchCat && matchQuery && matchPrice;
+  });
+
+  if      (sort === 'priceLow')  list.sort((a,b) => a.price - b.price);
+  else if (sort === 'priceHigh') list.sort((a,b) => b.price - a.price);
+  else if (sort === 'name')      list.sort((a,b) => a.name.localeCompare(b.name));
+
+  document.getElementById('productCount').textContent = `Showing ${list.length} product${list.length!==1?'s':''}`;
+  renderAllProducts(list);
+}
+
+/* ===== CART ===== */
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  cart[id] = cart[id] ? { ...cart[id], qty: cart[id].qty + 1 } : { ...p, qty: 1 };
+  updateCartBadge();
+  renderCart();
+  showToast(`${p.emoji} ${p.name} added to cart!`);
+
+  // Update button style
+  const btn = document.getElementById(`abtn-${id}`);
+  if (btn) { btn.className='add-btn added'; btn.innerHTML='<i class="fas fa-check"></i> Added'; }
+}
+
+function changeQty(id, delta) {
+  if (!cart[id]) return;
+  cart[id].qty += delta;
+  if (cart[id].qty <= 0) delete cart[id];
+  updateCartBadge();
+  renderCart();
+  // Refresh product page buttons
+  filterProducts();
+  renderFeatured();
+}
+
+function updateCartBadge() {
+  const total = Object.values(cart).reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cartBadge').textContent = total;
+}
+
+function renderCart() {
+  const items   = Object.values(cart);
+  const el      = document.getElementById('cartItems');
+  const footer  = document.getElementById('cartFooter');
+  if (!items.length) {
+    el.innerHTML = `<div class="cart-empty"><i class="fas fa-shopping-basket"></i><p>Your cart is empty</p>
+      <button class="btn-primary" onclick="showPage('products');toggleCart()">Start Shopping</button></div>`;
+    footer.style.display = 'none';
+    return;
+  }
+  const total = items.reduce((s,i) => s + i.price * i.qty, 0);
+  el.innerHTML = items.map(i => `
+    <div class="cart-item">
+      <div class="cart-item-emoji">${i.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-price">₹${i.price} × ${i.qty} = ₹${i.price * i.qty}</div>
+      </div>
+      <div class="cart-item-controls">
+        <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+        <span class="qty-val">${i.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('cartTotal').textContent = `₹${total}`;
+  footer.style.display = 'block';
+}
+
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+function closeCartOnOverlay(e) {
+  if (e.target === document.getElementById('cartOverlay')) toggleCart();
+}
+
+/* ===== WHATSAPP ORDER ===== */
+function orderOnWhatsApp() {
+  const items = Object.values(cart);
+  let msg = '🛒 *Order from Shri Ram General Store*\n\n';
+  if (items.length) {
+    msg += '*Items:*\n';
+    items.forEach(i => { msg += `• ${i.emoji} ${i.name} × ${i.qty} = ₹${i.price * i.qty}\n`; });
+    const total = items.reduce((s,i) => s + i.price * i.qty, 0);
+    msg += `\n*Total: ₹${total}*\n\nPlease confirm my order and delivery address. Thank you!`;
+  } else {
+    msg = 'Hello! I want to place an order from Shri Ram General Store, Jamner. Please help me!';
+  }
+  window.open(`https://wa.me/919876543210?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+/* ===== PAGE NAVIGATION ===== */
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (el) el.classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+  if (id === 'products') { renderFilterOptions(); filterProducts(); }
+}
+
+/* ===== TOAST ===== */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = `<i class="fas fa-check-circle"></i> ${msg}`;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+/* ===== CONTACT FORM ===== */
+function submitForm() {
+  const name    = document.getElementById('fname').value.trim();
+  const phone   = document.getElementById('fphone').value.trim();
+  const subject = document.getElementById('fsubject').value;
+  const msg     = document.getElementById('fmessage').value.trim();
+  if (!name || !phone || !msg) { showToast('Please fill in all required fields.'); return; }
+  const waMsg = `Hello! My name is ${name}.\nPhone: ${phone}\nSubject: ${subject || 'General Enquiry'}\n\n${msg}`;
+  window.open(`https://wa.me/919876543210?text=${encodeURIComponent(waMsg)}`, '_blank');
+  showToast('Message sent via WhatsApp!');
+}
+
+function openMaps() {
+  window.open('https://maps.google.com/?q=Jamner,Maharashtra', '_blank');
+}
+
+/* ===== MOBILE MENU ===== */
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu(e) {
+  const menu = document.getElementById('mobileMenu');
+  if (!e || e.target === menu) menu.classList.remove('open');
+}
+
+/* ===== INIT ===== */
+renderHomeCats();
+renderFeatured();
+renderFilterOptions();
+filterProducts();
+</script>
+</body>
+</html>
